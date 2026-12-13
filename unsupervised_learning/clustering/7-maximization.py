@@ -22,6 +22,9 @@ def maximization(X, g):
     if not np.all(np.isfinite(X)) or not np.all(np.isfinite(g)):
         return None, None, None
 
+    if not np.allclose(np.sum(g, axis=0), 1.0):
+        return None, None, None
+
     cluster_weights = np.sum(g, axis=1)
     if np.any(cluster_weights == 0):
         return None, None, None
@@ -34,3 +37,4 @@ def maximization(X, g):
     S = S / cluster_weights[:, np.newaxis, np.newaxis]
 
     return pi, m, S
+
