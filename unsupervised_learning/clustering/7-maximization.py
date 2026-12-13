@@ -37,4 +37,3 @@ def maximization(X, g):
     S = S / cluster_weights[:, np.newaxis, np.newaxis]
 
     return pi, m, S
-
